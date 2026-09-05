@@ -45,6 +45,14 @@ The design-system ideas the article is about, in code:
 
 The Figma library pages (tokens, components, intent contract, motion, failure paths) are exported in [`article-assets/`](article-assets/). Recording notes are in [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md).
 
+## Add voice to your own product — the skill
+
+The playbook Relay was built from is in [`skills/vui-integration/`](skills/vui-integration/): a `SKILL.md` with the six non-negotiable principles and a seven-step workflow, plus reference files for the intent schema, the six components, conversation + motion design, speech I/O architecture, the trust/compliance layer, and validation. It's written for an AI coding agent to read before touching your codebase, and it works just as well as a checklist for a design team.
+
+- **Claude Code:** copy the folder to `.claude/skills/vui-integration/` in your project (or `~/.claude/skills/` for every project), then ask for a voice layer — the skill loads on its own.
+- **Claude.ai:** upload [`skills/vui-integration.skill`](skills/vui-integration.skill) under Settings → Capabilities → Skills.
+- **Anything else:** it's Markdown. Read it, or paste it into whatever you use.
+
 ## Stack
 
 Vite · React 18 · TypeScript · GSAP (spotlight glide, KPI count-up) · Web Speech API · Vitest. Chrome desktop is the target; push-to-talk only, nothing listens until you hold the key.
