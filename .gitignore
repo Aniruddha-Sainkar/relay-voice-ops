@@ -1,0 +1,6 @@
+node_modules/
+dist/
+article-assets.zip
+.DS_Store
+*.log
+ARTICLE_DRAFT.md

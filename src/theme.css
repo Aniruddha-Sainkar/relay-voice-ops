@@ -1,0 +1,133 @@
+/* ── Relay design tokens ──────────────────────────────────────────────────────
+   A dense, light operations dashboard. DM Sans for UI, JetBrains Mono for IDs
+   and figures. Emerald primary; red/amber reserved for real exceptions.
+
+   The VOICE-STATE TOKENS and MOTION TOKENS below are the "two new kinds of
+   tokens" a voice layer adds to a design system — they live here, next to color,
+   so every surface inherits them. */
+
+:root {
+  --font-ui: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --canvas: #f4f6f8;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --line: #e2e8f0;
+  --line-2: #eef2f6;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --ink-3: #64748b;
+  --ink-4: #94a3b8;
+
+  --primary: #059669;
+  --primary-700: #047857;
+  --primary-50: #ecfdf5;
+  --primary-100: #d1fae5;
+  --primary-200: #a7f3d0;
+
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --warn: #d97706;
+  --warn-bg: #fffbeb;
+  --info: #0284c7;
+  --info-bg: #f0f9ff;
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 6px 16px -6px rgba(15, 23, 42, 0.14), 0 2px 6px -2px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 24px 48px -20px rgba(15, 23, 42, 0.3), 0 8px 20px -12px rgba(15, 23, 42, 0.16);
+
+  /* ── Voice-state tokens (one per dock state) ─────────────────────────────── */
+  --voice-idle: #94a3b8;
+  --voice-listening: #059669;
+  --voice-processing: #64748b;
+  --voice-speaking: #0284c7;
+  --voice-awaiting: #d97706;
+  --voice-spotlight-dim: rgba(15, 23, 42, 0.56);
+  --voice-spotlight-ring: rgba(255, 255, 255, 0.95);
+
+  /* ── Motion tokens ───────────────────────────────────────────────────────── */
+  --motion-fast: 200ms;      /* button/press feedback, chip enter */
+  --motion-base: 320ms;      /* filter apply, card highlight */
+  --motion-slow: 420ms;      /* chart transition, drawer */
+  --motion-count: 600ms;     /* KPI count-up */
+  --motion-spotlight: 550ms; /* spotlight glide between targets */
+  --barge-guard: 250ms;      /* ignore mic noise shorter than this while speaking */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-io: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+}
+button { font-family: inherit; }
+::selection { background: var(--primary-100); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* primitives */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-weight: 600; font-size: 13.5px; border-radius: var(--r-md);
+  padding: 8px 13px; border: 1px solid transparent; cursor: pointer;
+  transition: transform var(--motion-fast) var(--ease-out), background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  white-space: nowrap;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--primary); color: #fff; box-shadow: var(--shadow-sm); }
+.btn-primary:hover { background: var(--primary-700); }
+.btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.btn-ghost:hover { background: var(--surface-2); border-color: #cbd5e1; }
+.btn-danger { background: var(--danger); color: #fff; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500;
+  padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink-2); cursor: pointer; transition: background 140ms ease, border-color 140ms ease, transform var(--motion-fast) var(--ease-out);
+}
+.chip:hover { background: var(--primary-50); border-color: var(--primary-200); color: var(--primary-700); }
+.chip:active { transform: scale(0.97); }
+
+.tag { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 999px; }
+.tag-danger { background: var(--danger-bg); color: var(--danger); }
+.tag-warn { background: var(--warn-bg); color: var(--warn); }
+.tag-ok { background: var(--primary-50); color: var(--primary-700); }
+.tag-info { background: var(--info-bg); color: var(--info); }
+.tag-muted { background: var(--surface-2); color: var(--ink-3); }
+
+/* entrances — CSS so nothing freezes if the tab blurs */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.rise { animation: rise var(--motion-base) var(--ease-out) both; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.fade { animation: fade 200ms ease both; }
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.pop { animation: pop 340ms var(--ease-out) both; }
+@keyframes slide-up { from { opacity: 0; transform: translate(-50%, 16px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.slide-up { animation: slide-up 380ms var(--ease-out) both; }
+@keyframes slide-in-right { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
+.slide-in-right { animation: slide-in-right var(--motion-slow) var(--ease-out) both; }
+@keyframes dot { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-2px); } }
+.dot { animation: dot .9s ease-in-out infinite; }
+@keyframes eq { 0%, 100% { height: 6px; } 50% { height: 22px; } }
+.eq { animation: eq .8s ease-in-out infinite; }
+@keyframes ring { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.8); opacity: 0; } }
+.ring { animation: ring 1.2s var(--ease-out) infinite; }
+@keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(217,119,6,0); } 50% { box-shadow: 0 0 0 6px rgba(217,119,6,.18); } }
+.awaiting-pulse { animation: pulse-glow 1.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
