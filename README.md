@@ -8,6 +8,8 @@ It's the companion build for the article *"I shipped a voice layer on a dense op
 
 ## Try it
 
+**Watch the 90-second demo:** https://youtu.be/6vVuuVnoZvo
+
 **Live demo:** https://aniruddha-sainkar.github.io/relay-voice-ops/ — open in **Google Chrome** on desktop (it uses the Web Speech API).
 
 Hold **Space** (or press-and-hold the mic) and say one of:
