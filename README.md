@@ -1,26 +1,26 @@
-# Relay + Sage — a voice layer on a dense operations dashboard
+# Relay — a voice layer for dense dashboards
 
-A white-label demo of a **push-to-talk voice layer** sitting on top of an existing, dense order-operations board. Everything is fictional and runs entirely in the browser: no backend, no LLM, no real data.
+![Relay demo: hold Space, ask "show me past due orders for DC-02", the filter applies, the numbers count up, a spotlight lands on the Past ship-by card, Sage proposes an email, and the draft is reviewed before anything is logged.](article-assets/relay-demo.gif)
 
-It's the companion build for the article *"I shipped a voice layer on a dense operations dashboard. Here's what it did to the design system."* — the client work can't be shown, so this rebuilds the same six components, two token families, intent contract, motion values and failure paths on a made-up domain.
+**Hold Space. Ask. The board answers** — filters apply, numbers count up, a spotlight lands on the right card, and nothing sends without your yes.
 
-![Sage answering "show me past due orders for DC-02": the DC-02 chip docked beside the title, the Past ship-by card spotlit, the read-back in the answer strip, and an action card proposing an email to the owners.](article-assets/app-02-hero-past-due.png)
+Relay is a white-label demo of a **push-to-talk voice layer** on top of an existing, dense order-operations board, with an assistant called **Sage**. Everything is fictional and runs entirely in the browser: no backend, no LLM, no real data. It's the companion build for the article *"I shipped a voice layer on a dense operations dashboard. Here's what it did to the design system."*
 
-## Try it
+**▶ Try it now (Chrome desktop):** https://aniruddha-sainkar.github.io/relay-voice-ops/ · No mic? Add `?wizard=1` and press **1–7**.
 
-**Watch the 90-second demo:** https://youtu.be/6vVuuVnoZvo
+**🎬 90-second walkthrough with voice:** https://youtu.be/6vVuuVnoZvo
 
-**Live demo:** https://aniruddha-sainkar.github.io/relay-voice-ops/ — open in **Google Chrome** on desktop (it uses the Web Speech API).
+## 60-second quickstart
 
-Hold **Space** (or press-and-hold the mic) and say one of:
+1. Open the demo link above in Google Chrome.
+2. Hold **Space** and say: *"Sage, show me past due orders for DC-02."*
+3. Say *"draft the email"*, review the preview, then *"send it"* — and open the **Audit log** (📜, top right) to see what was recorded.
 
-- *"Sage, show me past due orders for DC-02"*
-- *"What needs my attention today?"*
-- *"How's on-time shipping trending for priority orders?"*
-- *"Compare cycle time across warehouses"*
-- *"Draft that email"* → review → *"Send it"*
+More things to say: *"What needs my attention today?"* · *"How's on-time shipping trending for priority orders?"* · *"Compare cycle time across warehouses"* · *"Report this to Bluebird Express"* · *"What can I ask?"*
 
-No mic? Add **`?wizard=1`** to the URL and press keys **1–7** — each fires a flow through the real parser. Or open the console and run `Sage.simulate("show me past due orders for DC-02")`.
+## Use this on **your** dashboard — the skill
+
+The playbook Relay was built from ships in this repo as a reusable skill: [`skills/vui-integration/`](skills/vui-integration/). Copy that folder into your project's `.claude/skills/` and ask Claude Code for a voice layer; it loads on its own. Full instructions [below](#add-voice-to-your-own-product--the-skill).
 
 ## Run it locally
 
@@ -54,6 +54,7 @@ The playbook Relay was built from is in [`skills/vui-integration/`](skills/vui-i
 - **Claude Code:** copy the folder to `.claude/skills/vui-integration/` in your project (or `~/.claude/skills/` for every project), then ask for a voice layer — the skill loads on its own.
 - **Claude.ai:** upload [`skills/vui-integration.skill`](skills/vui-integration.skill) under Settings → Capabilities → Skills.
 - **Anything else:** it's Markdown. Read it, or paste it into whatever you use.
+- **Just want the checklist?** [`VUI-Design-System-Checklist.pdf`](article-assets/VUI-Design-System-Checklist.pdf) — eight slides, fifty checkboxes, the six principles plus one list per layer.
 
 ## Stack
 
