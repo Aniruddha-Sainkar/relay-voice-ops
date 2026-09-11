@@ -1,4 +1,4 @@
-# Relay — a voice layer for dense dashboards
+#  Voice User Interface (VUI) for dense dashboards
 
 ![Relay demo: hold Space, ask "show me past due orders for DC-02", the filter applies, the numbers count up, a spotlight lands on the Past ship-by card, Sage proposes an email, and the draft is reviewed before anything is logged.](article-assets/relay-demo.gif)
 
