@@ -235,6 +235,7 @@ td small { overflow: hidden; text-overflow: ellipsis; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .sep { height: 1px; background: var(--line); margin: 14px -18px 0; flex: none; }
 .sugg-l { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink-3); margin-top: 12px; }
+.saved-l { color: var(--ink); font-weight: 600; font-size: 15px; margin-bottom: 4px; }
 .sugg-t { font-weight: 600; margin-top: 2px; }
 .rows { margin: 8px 0 10px; border: 1px solid var(--line); border-radius: var(--r-md); }
 .rows > div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 36px; padding: 4px 10px; font-size: 14px; line-height: 19px; border-top: 1px solid var(--line); }

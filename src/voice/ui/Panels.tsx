@@ -1,7 +1,7 @@
 // ── The Sage panel: AnswerStrip (4 of 6), interpreted chips, first-run note,
 //    compare, starters, session line. Plus the wizard for bad venue audio.
-import { Fragment, useEffect, useState } from "react";
-import { Lock, MessageSquare, Mic, RotateCcw, X } from "lucide-react";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { CircleCheckBig, Lock, MessageSquare, Mic, RotateCcw, X } from "lucide-react";
 import { FOCUS_VIEW, useBoard, VIEW_LABEL } from "../../store";
 import { warehouseLabel } from "../../data/orders";
 import { useVoice } from "../engine/controller";
@@ -35,6 +35,7 @@ export function SagePanel() {
       <ComparePanel />
       <InterpretedChips />
       <ActionCard />
+      <SavedNote />
       <SessionLine />
     </aside>
   );
@@ -160,6 +161,27 @@ export function ComparePanel() {
           </Fragment>
         ))}
       </div>
+    </div>
+  );
+}
+
+/** After "Send it": what Sage says aloud ("saved to the audit log") is also on screen, until the next question. */
+function SavedNote() {
+  const v = useVoice();
+  const [id, setId] = useState<string | null>(null);
+  const count = useRef(v.audit.length);
+  useEffect(() => { if (v.audit.length > count.current) setId(v.audit[0].id); count.current = v.audit.length; }, [v.audit]);
+  useEffect(() => setId(null), [v.stats.queries]);
+  const el = useRef<HTMLDivElement>(null);
+  useEffect(() => { const panel = el.current?.closest(".sage"); if (id && panel) panel.scrollTo({ top: panel.scrollHeight, behavior: "smooth" }); }, [id]); // scroll the panel only, never the page
+  const entry = v.audit.find((e) => e.id === id);
+  if (!entry || v.action) return null;
+  return (
+    <div role="status" className="rise" ref={el}>
+      <div className="sep" />
+      <div className="sugg-l saved-l"><CircleCheckBig size={17} />Saved to the audit log</div>
+      <p>{entry.action}</p>
+      <p className="note">{entry.at}, Jordan Reyes {entry.actor}</p>
     </div>
   );
 }
