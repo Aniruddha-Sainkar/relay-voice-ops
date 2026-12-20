@@ -1,41 +1,39 @@
+import { useState } from "react";
 import { BoardProvider } from "./store";
 import { VoiceProvider } from "./voice/engine/controller";
-import { FilterRail, TopBar } from "./ui/Shell";
-import { BoardHeader, KpiStrip, OrdersTable, TrendChart } from "./ui/Board";
-import { VoiceDock } from "./voice/ui/VoiceDock";
+import { SideNav, TopBar } from "./ui/Shell";
+import { BoardHeader, Facts, FilterBar, OrdersTable, ViewTabs } from "./ui/Board";
 import { SpotlightLayer } from "./voice/ui/Spotlight";
-import { ActionCard, PreviewModal } from "./voice/ui/Action";
-import { AnswerStrip, ComparePanel, FirstRun, SavingsToast, Wizard } from "./voice/ui/Panels";
-import { AuditDrawer, HelpPopover } from "./voice/ui/Drawers";
+import { PreviewModal } from "./voice/ui/Action";
+import { SagePanel, Wizard } from "./voice/ui/Panels";
+import { AuditDrawer, HelpPopover, LegendDrawer } from "./voice/ui/Drawers";
 
 export default function App() {
+  const [legend, setLegend] = useState(false);
   return (
     <BoardProvider>
       <VoiceProvider>
-        <div style={{ height: "100vh", display: "flex", flexDirection: "column" }}>
+        <div className="app">
           <TopBar />
-          <div style={{ flex: 1, display: "flex", minHeight: 0 }}>
-            <FilterRail />
-            <main style={{ flex: 1, overflowY: "auto", padding: "18px 22px 110px", minWidth: 0 }}>
+          <div className="shell">
+            <SideNav onLegend={() => setLegend(true)} />
+            <main className="main">
               <BoardHeader />
-              <AnswerStrip />
-              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                <KpiStrip />
-                <TrendChart />
+              <FilterBar />
+              <ViewTabs />
+              <Facts />
+              <div className="work">
                 <OrdersTable />
+                <SagePanel />
               </div>
             </main>
           </div>
         </div>
         <SpotlightLayer />
-        <ActionCard />
         <PreviewModal />
-        <ComparePanel />
-        <SavingsToast />
-        <FirstRun />
-        <VoiceDock />
         <AuditDrawer />
         <HelpPopover />
+        <LegendDrawer open={legend} onClose={() => setLegend(false)} />
         <Wizard />
       </VoiceProvider>
     </BoardProvider>

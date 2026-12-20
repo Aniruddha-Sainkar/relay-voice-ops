@@ -63,4 +63,4 @@ Vite · React 18 · TypeScript · GSAP (spotlight glide, KPI count-up) · Web Sp
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Relay, Sage, the warehouses, carriers, customers and orders are all invented.
+MIT — see [LICENSE](LICENSE). Relay, Sage, the warehouses, carriers, customers and orders are all invented. The people in the portraits do not exist: the pictures were generated on a local machine with FLUX.1-schnell (Apache 2.0).

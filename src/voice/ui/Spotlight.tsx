@@ -12,6 +12,7 @@ const PAD = 6;
 const rectOf = (key: string): R | null => {
   const el = document.querySelector(`[data-voice-kpi="${key}"]`) as HTMLElement | null;
   if (!el) return null;
+  el.scrollIntoView({ block: "nearest", inline: "nearest" }); // the part being spoken about is on screen before the ring lands
   const r = el.getBoundingClientRect();
   return { left: r.left - PAD, top: r.top - PAD, width: r.width + PAD * 2, height: r.height + PAD * 2 };
 };
@@ -44,7 +45,7 @@ export function SpotlightLayer() {
   if (!spotlight) return null;
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 50 }} onClick={clearSpotlight}>
-      <div ref={ref} style={{ position: "fixed", left: 0, top: 0, width: 0, height: 0, borderRadius: 16, boxShadow: "0 0 0 9999px var(--voice-spotlight-dim)", border: "2px solid var(--voice-spotlight-ring)", pointerEvents: "none", opacity: ready ? 1 : 0 }} />
+      <div ref={ref} style={{ position: "fixed", left: 0, top: 0, width: 0, height: 0, borderRadius: 10, boxShadow: "0 0 0 9999px var(--voice-spotlight-dim)", border: "2px solid var(--voice-spotlight-ring)", pointerEvents: "none", opacity: ready ? 1 : 0 }} />
     </div>
   );
 }

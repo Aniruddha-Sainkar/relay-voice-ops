@@ -13,7 +13,7 @@ npm test                 # 42 table-driven parser cases, incl. misheard phrasing
 | | |
 |---|---|
 | Browser | **Chrome, desktop**, tab focused (Web Speech API; animations pause in a background tab) |
-| Window | 1440 px wide or more so the eight KPI cards sit on one row |
+| Window | 1440 px wide or more so the facts row, the orders list and the Sage panel sit side by side |
 | Mic | Accept the permission prompt once, before recording |
 | Reset | Reload the page for a clean session (clears filters, audit log, counters) |
 | Insurance | Add **`?wizard=1`** to the URL — keys **1–7** fire each flow through the real pipeline, no mic needed |
@@ -24,22 +24,24 @@ Push-to-talk only: hold **Space** (or press-and-hold the mic), speak, release. "
 ## The flows (≈ 90 seconds total)
 
 **① "Sage, show me past due orders for DC-02"**
-Filter rail → DC-02 (a removable chip docks beside the title). KPI numbers spring to the
-filtered values; the page dims and the **Past ship-by** card is spotlit. Sage: *"N past-due
+The Warehouse filter sets to DC-02 and the list opens on **Past ship-by** (both show as
+removable chips in the Sage panel). The numbers spring to the filtered values; the page dims
+and the **Past ship-by** fact is spotlit. Sage: *"N past-due
 orders at DC-02 — … . K are blocked on documents. Want me to draft an email to the owners?"*
-→ action card slides in bottom-right. Time-saved toast bottom-left (labeled *modeled*).
+→ the suggestion appears in the Sage panel, under the answer. The line at the foot of the
+panel shows the time saved (labeled *modeled*).
 
 **② "What needs my attention today?"**
 A three-sentence briefing; the spotlight **sweeps** Past ship-by → On hold → Critical in sync
 with the sentences. Ends with a yes/no proposal.
 
 **③ "How's on-time shipping trending for priority orders?"**
-Priority filter applies; **On-time ship** card and the **trend chart** are spotlit together;
+Priority filter applies; the **Shipped on time** fact and its 14-day chart are spotlit together;
 bars re-flow to the filtered data. Sage says the number on the card first, then the last seven
 days and the direction.
 
 **④ "Compare cycle time across warehouses"**
-Ranked comparison panel (bottom-left): leader in green, laggard in red. Sage: winner and
+Ranked comparison in the Sage panel: the leader is marked Best, the laggard Last. Sage: winner and
 laggard, each with its number.
 
 **⑤ "Draft that email" → review → "Send it"**
