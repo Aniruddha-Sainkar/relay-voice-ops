@@ -131,6 +131,7 @@ export function applyFilter(list: readonly Order[], f: Filter): Order[] {
 // ── Derived ───────────────────────────────────────────────────────────────────
 const isOpen = (o: Order) => o.status === "Open" || o.status === "Picking" || o.status === "Packed" || o.status === "On hold";
 export const pastDue = (list: readonly Order[]) => list.filter((o) => isOpen(o) && startOfDay(o.shipBy) < TODAY);
+export const dueToday = (list: readonly Order[]) => list.filter((o) => isOpen(o) && startOfDay(o.shipBy).getTime() === TODAY.getTime());
 export const blockedOn = (list: readonly Order[], b: Block) => list.filter((o) => isOpen(o) && o.block === b);
 export const shipped24h = (list: readonly Order[]) => list.filter((o) => o.shippedAt && startOfDay(o.shippedAt) >= day(TODAY, -1));
 

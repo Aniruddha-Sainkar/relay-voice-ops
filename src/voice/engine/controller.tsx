@@ -147,7 +147,7 @@ export function VoiceProvider({ children }: { children: React.ReactNode }) {
     if (it.type === "action_edit") return doEdit();
     if (it.type === "unknown") {
       setUnknowns((u) => [{ at: stamp(), transcript: raw }, ...u].slice(0, 50));
-      return present({ answer: PERSONA.recovery.unknown("show past due at DC-02") }, it);
+      return present({ answer: it.refusal ? PERSONA.recovery.refuse(it.refusal) : PERSONA.recovery.unknown("show past due at DC-02") }, it);
     }
     if (r.confidence < CONFIDENCE.UNSURE) {           // lost: show transcript, re-prompt
       setLost(raw); setPhase("idle"); tts.speak(PERSONA.recovery.lost()); return;

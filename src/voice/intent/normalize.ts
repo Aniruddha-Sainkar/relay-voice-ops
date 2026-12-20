@@ -20,6 +20,12 @@ const FIXES: Array<[RegExp, string]> = [
   [/\bridge\s*line\b/g, "ridgeline"],
   [/\bharbou?r\b/g, "harbor"],
   [/\bwarehouses?\b/g, "warehouse"],
+  // "not shipped yet" is what the Open orders card counts. Without this line "not" got lost and the answer was the opposite.
+  [/\b(?:(?:have|has|are|is)(?:\s+not|n't)|haven't|hasn't|aren't|isn't|not)(?:\s+yet)?(?:\s+been)?\s+shipped(?:\s+yet)?\b/g, "still open"],
+  [/\b(?:unshipped|(?:still|yet)\s+(?:have\s+|has\s+|need\s+|needs\s+)?to\s+ship)\b/g, "still open"],
+  [/\b(?:out of|no|short of|waiting (?:on|for)|waits? (?:on|for)) stock\b/g, "backorder"],
+  [/\b(?:missing|without|waiting (?:on|for)|waits? (?:on|for)|stuck on|held up by) (?:the |their |its )?(?:shipping )?(?:documents?|docs|paperwork)\b/g, "blocked on documents"],
+  [/\bhow long (?:does|do|is) (?:an? |the |one )?(?:orders?|shipping|shipment|it)(?: take)?\b/g, "what is the cycle time"],
   [/\border number\b/g, "order"],
   [/\bar\s*o\b/g, "ro"], // "R O 48120" → "ro 48120"
   [/\br\s+o\b/g, "ro"],

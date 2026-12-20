@@ -20,9 +20,12 @@ export type FilterSlots = {
   due?: DueSlot;
 };
 
+/** Heard correctly, but not on the menu. The reason picks the sentence, so nobody is told "I didn't catch that" when Sage did. */
+export type Refusal = { why: "cannot" | "leave_out" | "one_warehouse" | "no_such_place"; word?: string };
+
 export type VoiceIntent =
   | ({ type: "filter" } & FilterSlots)
-  | ({ type: "query_kpi"; kpi: KpiKey } & FilterSlots)
+  | ({ type: "query_kpi"; kpi: KpiKey; reason?: "docs" | "credit" } & FilterSlots)
   | { type: "query_risk" }
   | { type: "compare"; dimension: CompareDim; kpi: CompareKpi }
   | { type: "drill_order"; orderId: string }
@@ -31,7 +34,7 @@ export type VoiceIntent =
   | { type: "action_edit" }
   | { type: "reset" }
   | { type: "help" }
-  | { type: "unknown"; transcript: string };
+  | { type: "unknown"; transcript: string; refusal?: Refusal };
 
 export type ParseResult = {
   intent: VoiceIntent;

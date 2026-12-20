@@ -27,7 +27,7 @@ The playbook Relay was built from ships in this repo as a reusable skill: [`skil
 ```bash
 npm install
 npm run dev      # → http://localhost:5300
-npm test         # 42 table-driven parser cases, incl. misheard phrasings
+npm test         # 124 cases: the mishear table, and plain questions whose answers must match the cards
 ```
 
 ## What's in here
@@ -39,6 +39,7 @@ The design-system ideas the article is about, in code:
 | **The contract** — a closed set of intents with typed slots; the help panel is generated from it | [`src/voice/intent/schema.ts`](src/voice/intent/schema.ts) |
 | **Deterministic parser** — rules + fuzzy matching, no model; transcript normalisation for STT mishears (*"dee see two"* → `dc-02`) | [`src/voice/intent/`](src/voice/intent/) |
 | **The mishear table** — 42 phrasings that must parse correctly | [`src/voice/__tests__/parser.test.ts`](src/voice/__tests__/parser.test.ts) |
+| **The answer table** — 82 checks: the number Sage says is the number on the card, what it cannot do it says, and every sentence in the help panel works | [`src/voice/__tests__/answers.test.ts`](src/voice/__tests__/answers.test.ts) |
 | **Voice-state + motion tokens**, next to colour | [`src/theme.css`](src/theme.css) |
 | **Read-back strings as tokens** — one persona, one template file, four writing rules | [`src/voice/engine/readback.ts`](src/voice/engine/readback.ts) |
 | **Confidence tiers, barge-in guard, two-step confirm, audit log** | [`src/voice/engine/controller.tsx`](src/voice/engine/controller.tsx) |

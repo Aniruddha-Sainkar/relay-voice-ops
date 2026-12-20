@@ -35,11 +35,12 @@ with the sentences. Ends with a yes/no proposal.
 
 **③ "How's on-time shipping trending for priority orders?"**
 Priority filter applies; **On-time ship** card and the **trend chart** are spotlit together;
-bars re-flow to the filtered data. Sage gives the current % and direction only.
+bars re-flow to the filtered data. Sage says the number on the card first, then the last seven
+days and the direction.
 
 **④ "Compare cycle time across warehouses"**
-Ranked comparison panel (bottom-left): leader in green, laggard in red. Sage: winner,
-laggard, gap in days.
+Ranked comparison panel (bottom-left): leader in green, laggard in red. Sage: winner and
+laggard, each with its number.
 
 **⑤ "Draft that email" → review → "Send it"**
 Card → editable preview with *"This will be logged"* → second explicit confirm → *"Saved to
@@ -49,12 +50,14 @@ the parsed intent JSON, the action. Say **"cancel"** or **"edit"** at any step.
 **⑥ "Report this to Bluebird Express"**
 Carrier escalation preview, same two-step confirm.
 
-## The three failure paths to show on camera
+## The four failure paths to show on camera
 
 - **Half-sure:** say a carrier name badly ("filter to ridgeline…" mumbled). Sage asks
   *"Did you mean filter to Ridgeline Parcel?"* — answer "yes" or tap *Yes*.
 - **Lost:** say gibberish. The strip shows *"I heard: …"* and re-prompts; the filters stay
   fully usable by mouse.
+- **Not on the menu:** say *"delete all late orders"* or *"how many are late in Boston"*. Sage
+  says what it cannot do and what it can do instead. The board does not move.
 - **Barge-in guard:** while Sage is talking, tap the mic for < 250 ms — the read-back pauses
   and resumes. Hold it and speak — it stops. (`--barge-guard` token.)
 
@@ -65,3 +68,4 @@ Carrier escalation preview, same two-step confirm.
 - `src/voice/engine/readback.ts` — persona + every read-back template in one place
 - `src/voice/ui/` — the six components: VoiceDock, Spotlight, Action (+Preview), AnswerStrip (Panels), AuditDrawer + HelpPopover (Drawers)
 - `src/voice/__tests__/parser.test.ts` — the mishear table
+- `src/voice/__tests__/answers.test.ts` — plain questions; the number said must be the number on the card
